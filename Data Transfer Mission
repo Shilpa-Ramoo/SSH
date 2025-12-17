@@ -1,0 +1,41 @@
+# File: /home/edgeclient/transfer_logs.sh
+#!/bin/bash
+# Phase 4: Data Transfer Mission
+# Secure log transfer from Edge-Client to Core-Server
+
+LOG_FILE="/home/edgeclient/device_log.txt"
+REMOTE_USER="coreserver"
+REMOTE_HOST="172.29.127.48"
+REMOTE_DIR="/home/coreserver/incoming_logs/"
+
+echo "=== Secure Log Transfer System ==="
+echo "Timestamp: $(date)"
+echo ""
+
+# Generate log data
+echo "[$(date)][INFO] IoT Device: Edge-Client" >> "$LOG_FILE"
+echo "[$(date)][DATA] Temperature: 23.7°C | Humidity: 46%" >> "$LOG_FILE"
+echo "[$(date)][DATA] CPU: 18% | Memory: 324MB" >> "$LOG_FILE"
+
+echo "Source File: $LOG_FILE"
+echo "   Size: $(wc -l < "$LOG_FILE") lines"
+echo "   Latest Entry:"
+tail -1 "$LOG_FILE"
+echo ""
+
+# Show the transfer command that would run in production
+echo "Transfer Command (would execute in production):"
+echo "   scp -i ~/.ssh/id_ed25519 \\"
+echo "       $LOG_FILE \\"
+echo "       $REMOTE_USER@$REMOTE_HOST:$REMOTE_DIR"
+echo ""
+
+echo "Security Features:"
+echo "   SSH Key Authentication (ed25519)"
+echo "   AES-256 Encryption"
+echo "   Port 22 (SSH Default)"
+echo "   No Password Authentication"
+echo ""
+
+echo "Transfer Simulation Complete"
+echo "File ready for secure transfer to Core-Server"
