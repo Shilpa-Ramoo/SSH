@@ -1,0 +1,19 @@
+# Tunnel for Phase 6
+#!/bin/bash
+# SSH Tunnel to Core-Server web service
+LOCAL_PORT="8888"
+REMOTE_PORT="8080"
+REMOTE_HOST="core"
+
+echo "Creating SSH tunnel..."
+echo "Local port: $LOCAL_PORT → $REMOTE_HOST port: $REMOTE_PORT"
+echo ""
+echo "Access Core-Server web service at:"
+echo "   http://localhost:$LOCAL_PORT"
+echo ""
+echo "Command being executed:"
+echo "   ssh -L $LOCAL_PORT:localhost:$REMOTE_PORT -N -f $REMOTE_HOST"
+echo ""
+echo "To test: curl http://localhost:$LOCAL_PORT"
+echo "To stop: pkill -f 'ssh -L $LOCAL_PORT'"
+
